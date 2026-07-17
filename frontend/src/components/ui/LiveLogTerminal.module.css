@@ -1,0 +1,65 @@
+.terminalContainer {
+  flex: 1;
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  border: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: 'JetBrains Mono', 'Courier New', Courier, monospace;
+}
+
+.header {
+  background: rgba(0, 0, 0, 0.5);
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.dot.red { background: #ff5f56; }
+.dot.yellow { background: #ffbd2e; }
+.dot.green { background: #27c93f; }
+
+.logArea {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+  font-size: 0.85rem;
+  color: #a1a1aa;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.logLine {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.timestamp {
+  color: #52525b;
+  min-width: 80px;
+}
+
+.source {
+  font-weight: 600;
+  min-width: 100px;
+}
+
+.source.SYSTEM { color: var(--info); }
+.source.CEO { color: var(--warning); }
+.source.DEV { color: var(--success); }
+.source.REVIEWER { color: var(--accent-primary); }
+
+.message {
+  color: #e4e4e7;
+  word-break: break-word;
+}

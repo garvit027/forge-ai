@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environment variables & Credentials
+.env
+.env.local
+.env.*.local
+*.pem
+secrets.json
+credentials.json
+
+# Docker & OS
+.DS_Store
+*.swp
+*~
+Thumbs.db
+.docker/
+
+# Build outputs
+frontend/dist/
+frontend/build/
+backend/dist/
+backend/build/
+*.egg-info/
+
+# Databases
+*.sqlite3
+*.db
+pgdata/
+redisdata/
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# App Specific Data (Log files, workspaces, tmp files)
+backend/app/workspaces/
+backend/workspaces/
+logs/
+*.log

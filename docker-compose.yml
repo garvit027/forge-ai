@@ -1,0 +1,60 @@
+services:
+  db:
+    image: ankane/pgvector:v0.5.1
+    environment:
+      POSTGRES_USER: forge
+      POSTGRES_PASSWORD: forgepassword
+      POSTGRES_DB: forge_ai
+    ports:
+      - "15440:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "16380:6379"
+
+  backend:
+    build:
+      context: ./backend
+    environment:
+      - DATABASE_URL=postgresql://forge:forgepassword@db:5432/forge_ai
+      - REDIS_URL=redis://redis:6379/0
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+    ports:
+      - "18080:8000"
+    volumes:
+      - ./backend:/app
+    depends_on:
+      - db
+      - redis
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  celery_worker:
+    build:
+      context: ./backend
+    environment:
+      - DATABASE_URL=postgresql://forge:forgepassword@db:5432/forge_ai
+      - REDIS_URL=redis://redis:6379/0
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+    volumes:
+      - ./backend:/app
+    depends_on:
+      - db
+      - redis
+      - backend
+    command: celery -A celery_worker.celery_app worker --loglevel=info
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "13030:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
